@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcribe - AloudScribe</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="transcribe.css">
+</head>
+<body class="tx">
+<header class="top">
+  <a class="home" href="/"><strong>AloudScribe</strong></a>
+  <span id="filename" class="filename">Transcribe</span>
+  <label class="button" for="file">Choose audio or video</label>
+  <input id="file" type="file" class="visually-hidden" accept="audio/*,video/*,.mkv,.m4a,.opus,.wma,.amr,.flac">
+</header>
+<main>
+  <form id="setup" class="setup">
+    <h1>Turn audio or video into text</h1>
+    <p>Choose or drop an English audio or video file. It stays on this computer.</p>
+    <label>Accuracy
+      <select id="model">
+        <option value="base.en">Fastest, more mistakes</option>
+        <option value="small.en" selected>Balanced</option>
+        <option value="large-v3-turbo">Most accurate, slower (1.6 GB download on first use)</option>
+      </select>
+    </label>
+    <label>Names and special words, separated by commas
+      <input id="words" type="text" maxlength="500" autocomplete="off">
+    </label>
+    <label class="check"><input id="fillers" type="checkbox"> Try to keep every “um” and “uh”</label>
+    <button id="start" class="button primary" disabled>Transcribe</button>
+  </form>
+  <p id="message" class="message" role="alert" hidden></p>
+  <div id="work" class="work" hidden>
+    <div class="media">
+      <video id="video" controls></video>
+      <p id="note" hidden></p>
+      <p id="status" role="status"></p>
+      <progress id="bar" max="1"></progress>
+      <button id="cancel" class="button" type="button">Cancel</button>
+      <div id="actions" class="actions" hidden>
+        <button class="button primary" data-do="read">Read aloud</button>
+        <button class="button" data-do="copy">Copy</button>
+        <button class="button" data-do="txt">Save text</button>
+        <button class="button" data-do="docx">Save Word</button>
+        <button class="button" data-do="srt">Save subtitles</button>
+        <button class="button" data-do="again">Transcribe again</button>
+      </div>
+    </div>
+    <ol id="lines" class="lines"></ol>
+  </div>
+</main>
+<script type="module" src="transcribe.js"></script>
+</body>
+</html>

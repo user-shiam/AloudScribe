@@ -1,0 +1,19 @@
+node_modules/
+transcriber/.venv/
+transcriber/models/
+__pycache__/
+*.log
+.env*
+
+# Personal documents and recordings
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.doc
+*.docx
+*.pdf
+*.srt

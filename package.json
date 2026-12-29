@@ -1,0 +1,20 @@
+{
+  "name": "aloudscribe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads documents aloud and transcribes audio and video, on your own computer",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.5",
+    "pdfjs-dist": "^6.5.438",
+    "word-extractor": "^1.0.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
