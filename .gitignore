@@ -1,4 +1,5 @@
 node_modules/
+site/
 transcriber/.venv/
 transcriber/models/
 __pycache__/

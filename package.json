@@ -6,7 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:site": "node web/build.js"
   },
   "dependencies": {
     "dompurify": "^3.5.2",

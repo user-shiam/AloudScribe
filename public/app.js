@@ -58,7 +58,7 @@ function speak() {
     if (!started) {
       // Some built-in browser panes list voices but end every line at once, in silence.
       pause();
-      return message(`This browser window cannot play speech. Open ${location.origin} in Edge or Chrome.`);
+      return message(`This browser window cannot play speech. Open ${location.origin + location.pathname} in Edge or Chrome.`);
     }
     resumeAt = 0;
     if (current >= segs.length - 1) return finish();

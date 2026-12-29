@@ -114,6 +114,7 @@ select { font: inherit; color: var(--ink); background: var(--surface); border: 1
   .follow { bottom: 130px; }
 }
 @media (max-width: 600px) {
+  .wide { display: none; }
   main { padding: 10px 8px 40vh; }
   .doc { padding: 22px 18px; }
   .voice { flex: 1 1 100%; } #voice { flex: 1; width: auto; min-width: 0; }

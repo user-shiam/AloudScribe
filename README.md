@@ -7,6 +7,10 @@ Read documents aloud. Turn audio and video into text. It runs on your own comput
 
 There is no account, API key or usage fee.
 
+**Try the document reader in your browser: https://user-shiam.github.io/AloudScribe/**
+
+The web page reads documents aloud. Transcription and old .doc files need the Windows version below.
+
 ## Requirements
 
 - Windows 10 or 11
@@ -41,6 +45,10 @@ Some files, such as HEVC phone videos and WMA audio, use a format the browser ca
 - Documents are opened on your computer. Audio and video are transcribed there too, and the temporary copies are deleted when the work ends.
 - Reading aloud uses the voices in your browser. Some of them, such as the "Online" voices in Edge, send the text to the browser maker's speech service. Choose a voice installed on your computer for private text.
 - The server accepts connections only from your own computer. It is not meant to be hosted on the internet.
+
+## Update the web page
+
+`npm run build:site` creates the web version in `site`. Publish the contents of that folder to the `gh-pages` branch.
 
 ## Built with
 

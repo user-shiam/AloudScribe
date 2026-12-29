@@ -169,7 +169,7 @@ async function docx() {
   if (!window.JSZip) {
     await new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = '/lib/jszip/dist/jszip.min.js';
+      s.src = 'lib/jszip/dist/jszip.min.js';
       s.onload = resolve; s.onerror = reject;
       document.head.append(s);
     });
@@ -193,7 +193,7 @@ const text = () => paragraphs().join('\n\n');
 const actions = {
   read() {
     sessionStorage.setItem('transcript', JSON.stringify({ name: `${file.name.replace(/\.[^.]+$/, '')} transcript.txt`, text: text() }));
-    window.open('/', '_blank'); // a new tab keeps the video and transcript here
+    window.open('./', '_blank'); // a new tab keeps the video and transcript here
   },
   async copy() { await navigator.clipboard.writeText(text()); $('status').textContent = 'Copied.'; },
   txt() { save(text(), 'txt'); },

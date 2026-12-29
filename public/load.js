@@ -1,7 +1,7 @@
 // Turns an uploaded file into something to show ({ root }) and, for PDFs, a list of
 // text blocks and tables worked out from the page layout ({ items }).
-import DOMPurify from '/lib/dompurify/dist/purify.es.mjs';
-import { marked } from '/lib/marked/lib/marked.esm.js';
+import DOMPurify from './lib/dompurify/dist/purify.es.mjs';
+import { marked } from './lib/marked/lib/marked.esm.js';
 import { Text } from './segments.js';
 
 export const PAGE_WIDTH = 820;
@@ -109,12 +109,13 @@ function loadMarkdown(text) {
 }
 
 async function loadDocx(buffer) {
-  await loadScript('/lib/mammoth/mammoth.browser.min.js');
+  await loadScript('lib/mammoth/mammoth.browser.min.js');
   const { value } = await window.mammoth.convertToHtml({ arrayBuffer: buffer });
   return { root: fromHtml(value) };
 }
 
 async function loadDoc(buffer) {
+  if ('hosted' in document.documentElement.dataset) throw new Error('Old .doc files open only in the Windows version. Save it as .docx and try again.');
   const res = await fetch('/api/doc', { method: 'POST', body: buffer });
   const text = await res.text();
   if (!res.ok) throw new Error(text);
@@ -172,7 +173,7 @@ function loadText(text, ext) {
 }
 
 async function loadSheet(data, separator) {
-  await loadScript('/lib/xlsx/dist/xlsx.full.min.js');
+  await loadScript('lib/xlsx/dist/xlsx.full.min.js');
   const X = window.XLSX;
   const isText = typeof data === 'string';
   const book = isText ? X.read(data, { type: 'string', raw: true, FS: separator }) : X.read(data, { type: 'array', dateNF: 'yyyy-mm-dd' });
@@ -190,7 +191,7 @@ async function loadSheet(data, separator) {
 }
 
 async function loadPptx(buffer) {
-  await loadScript('/lib/jszip/dist/jszip.min.js');
+  await loadScript('lib/jszip/dist/jszip.min.js');
   const zip = await window.JSZip.loadAsync(buffer);
   const xml = async (p) => new DOMParser().parseFromString(await zip.file(p).async('string'), 'application/xml');
   const tags = (node, name) => [...node.getElementsByTagName(name)];
@@ -224,9 +225,9 @@ async function loadPptx(buffer) {
 const measure = document.createElement('canvas').getContext('2d');
 
 async function loadPdf(buffer) {
-  const pdfjs = await import('/lib/pdfjs-dist/legacy/build/pdf.min.mjs');
-  pdfjs.GlobalWorkerOptions.workerSrc = '/lib/pdfjs-dist/legacy/build/pdf.worker.min.mjs';
-  const base = '/lib/pdfjs-dist/';
+  const base = new URL('./lib/pdfjs-dist/', import.meta.url).href;
+  const pdfjs = await import('./lib/pdfjs-dist/legacy/build/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = base + 'legacy/build/pdf.worker.min.mjs';
   let pdf;
   try {
     pdf = await pdfjs.getDocument({
