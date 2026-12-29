@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-hosted>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Open a document and listen to it. Read documents aloud in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AloudScribe</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <strong>AloudScribe</strong>
+  <span id="filename" class="filename"></span>
+  <a class="button" href="transcribe.html" style="text-decoration:none">Transcribe<span class="wide"> audio or video</span></a>
+  <label class="button" for="file">Open file</label>
+  <input id="file" type="file" class="visually-hidden">
+</header>
+
+<main id="view">
+  <section id="empty" class="empty">
+    <h1>Open a document and listen to it</h1>
+    <p>Drop a file here, or paste text with Ctrl+V. Reading starts straight away and each line is marked as it is spoken.</p>
+    <label class="button primary" for="file">Choose a file</label>
+    <p class="formats">Markdown, Word, PDF, PowerPoint, Excel, CSV, HTML, plain text and code</p>
+    <p class="formats">Your document opens in this browser and is not uploaded to this site. Voices marked “online” send the text to the browser maker’s speech service.</p>
+  </section>
+  <p id="message" class="message" role="alert" hidden></p>
+  <div id="content"></div>
+</main>
+
+<button id="follow" class="button follow" hidden>Back to the current line</button>
+
+<footer class="player" id="player" aria-label="Playback">
+  <div class="transport">
+    <button id="prev" class="icon" title="Previous line (Left arrow)" aria-label="Previous line"><svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 8 10l8 6z"/></svg></button>
+    <button id="play" class="icon play" title="Play or pause (Space)" aria-label="Play">
+      <svg class="i-play" viewBox="0 0 20 20"><path d="M6 3.5 16 10 6 16.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></svg>
+    </button>
+    <button id="next" class="icon" title="Next line (Right arrow)" aria-label="Next line"><svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l8 6-8 6z"/></svg></button>
+  </div>
+  <div class="progress">
+    <input id="seek" type="range" min="0" max="0" value="0" aria-label="Position in document">
+    <span id="position" class="position"></span>
+  </div>
+  <label class="field voice">Voice <select id="voice"></select></label>
+  <label class="field speed">Speed <input id="rate" type="range" min="0.5" max="2.5" step="0.1"><output id="rateOut"></output></label>
+  <details class="options" id="options">
+    <summary class="button">Options</summary>
+    <div class="panel">
+      <label>Tables
+        <select id="tables">
+          <option value="natural">Talk through each row</option>
+          <option value="full">Say every column name</option>
+          <option value="skip">Skip tables</option>
+        </select>
+      </label>
+      <label>Code blocks
+        <select id="code">
+          <option value="skip">Mention and move on</option>
+          <option value="read">Read every line</option>
+        </select>
+      </label>
+      <label>Pitch <input id="pitch" type="range" min="0.5" max="1.5" step="0.1"></label>
+      <label>Text size <input id="size" type="range" min="15" max="28" step="1"></label>
+      <p>Click any sentence to read from there. Voices marked “online” send the text to the browser maker’s speech service. The others work on this computer.</p>
+    </div>
+  </details>
+</footer>
+<div id="drop" class="drop" hidden>Drop to open</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
